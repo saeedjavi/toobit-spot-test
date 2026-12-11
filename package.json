@@ -1,0 +1,23 @@
+{
+  "name": "toobit-spot-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "rest-test": "tsx src/rest-performance-test.ts",
+    "start": "node dist/index.js",
+    "auth-test": "tsx src/auth-test.ts",
+    "order-test": "tsx src/order-test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

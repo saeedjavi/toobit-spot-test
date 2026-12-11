@@ -1,0 +1,38 @@
+name: Toobit REST Performance Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rest-benchmark:
+    name: Run REST benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Toobit REST performance test
+        run: npm run rest-test
+
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toobit-rest-performance-report
+          path: results/rest-performance-report.json
+          if-no-files-found: warn
+          retention-days: 30
